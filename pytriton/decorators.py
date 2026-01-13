@@ -293,7 +293,7 @@ def group_by_values(*keys, pad_fn: typing.Optional[typing.Callable[[InferenceReq
 
     def value_to_key(value):
         if isinstance(value, np.ndarray):
-            if value.dtype == np.object_ or value.dtype.type == np.bytes_:
+            if value.dtype == object or value.dtype.type == np.bytes_:
                 return _serialize_byte_tensor(value)
             else:
                 return value.tobytes()

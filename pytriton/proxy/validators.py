@@ -145,7 +145,7 @@ def _validate_output_dtype_and_shape(model_config, model_outputs, name, value):
             f"Returned output `{name}` is not defined in model config for model `{model_config.model_name}`."
         )
 
-    allowed_object_types = [bytes, object, np.bytes_, np.object_]
+    allowed_object_types = [bytes, object, np.bytes_]
     if (value.dtype.kind not in "OSU" and not np.issubdtype(value.dtype, output_config.dtype)) or (
         value.dtype.kind in "OSU" and output_config.dtype not in allowed_object_types
     ):
