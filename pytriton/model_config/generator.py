@@ -50,7 +50,7 @@ LOGGER = logging.getLogger(__name__)
 
 
 def _convert_dtype_to_triton_dtype(dtype: Union[Type[np.dtype], Type[object]]) -> str:
-    if dtype in [np.object_, object, bytes, np.bytes_]:
+    if dtype in [object, bytes, np.bytes_]:
         dtype = "TYPE_STRING"
     else:
         # pytype: disable=attribute-error

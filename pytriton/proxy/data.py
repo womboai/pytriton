@@ -57,7 +57,7 @@ PROTOCOL_VERSION = "3"
 def _serialize_byte_tensor(tensor) -> bytes:
     """Serializes a bytes tensor into a flat numpy array of length prepended bytes.
 
-    The numpy array should use dtype of np.object_. For np.bytes_,
+    The numpy array should use dtype of object. For np.bytes_,
     numpy will remove trailing zeros at the end of byte sequence and because
     of this it should be avoided.
 
@@ -76,14 +76,14 @@ def _serialize_byte_tensor(tensor) -> bytes:
     # If the input is a tensor of string/bytes objects, then must flatten those
     # into a 1-dimensional array containing the 4-byte byte size followed by the
     # actual element bytes. All elements are concatenated together in "C" order.
-    assert (tensor.dtype == np.object_) or (tensor.dtype.type == np.bytes_)
+    assert (tensor.dtype == object) or (tensor.dtype.type == np.bytes_)
     flattened_ls = []
     total_len = 0
     for obj in np.nditer(tensor, flags=["refs_ok"], order="C"):
         # If directly passing bytes to BYTES type,
         # don't convert it to str as Python will encode the
         # bytes which may distort the meaning
-        if tensor.dtype == np.object_ and not isinstance(obj.item(), bytes):
+        if tensor.dtype == object and not isinstance(obj.item(), bytes):
             s = str(obj.item()).encode("utf-8")
         else:
             s = obj.item()
@@ -201,7 +201,7 @@ def calc_serialized_size_of_numpy_with_struct_header(tensor: np.ndarray) -> List
         items_sizes = []
         order = "C" if tensor.flags.c_contiguous else "F"
         for obj in np.nditer(tensor, flags=["refs_ok"], order=order):
-            if tensor.dtype == np.object_ and not isinstance(obj.item(), bytes):
+            if tensor.dtype == object and not isinstance(obj.item(), bytes):
                 s = str(obj.item()).encode("utf-8")
             else:
                 s = obj.item()

@@ -24,8 +24,6 @@ classifiers = [
     "Topic :: Scientific/Engineering",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.8",
-    "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
@@ -35,9 +33,9 @@ authors = []
 maintainers = []
 keywords = []
 license = { text = "Apache 2.0" }
-requires-python = ">=3.8,<4"
+requires-python = ">=3.10,<4"
 dependencies = [
-    "numpy >= 1.21, <2.0.0",
+    "numpy >= 2.2.6",
     "protobuf >= 3.7",
     "pyzmq >= 23.0",
     "sh >= 1.14",
@@ -62,7 +60,7 @@ test = [
     "pytest-timeout ~= 2.2",
     "pytest-asyncio ~= 0.23.5",
     "pytype!=2021.11.18,!=2022.2.17",
-    "pre-commit >= 3.5", # Python 3.8 maximum for 24.02
+    "pre-commit >= 3.5",
     "tox >= 4.13",
     "tqdm >= 4.64.1",
     "psutil ~= 5.9",
@@ -86,7 +84,7 @@ dev = [
     "nvidia-pytriton[test]",
     "nvidia-pytriton[doc]",
     "build >= 0.8, <1.0.0", # to support --plat-name for multiarch build
-    "ipython >= 8.12", # Python 3.8 maximum for 24.02
+    "ipython >= 8.12",
     "packaging ~= 24.0",
     "pudb >= 2024.1",
     "pip >= 24.0",  # to support editable installation
@@ -135,7 +133,7 @@ plat-name = "linux_x86_64"
 preview = true
 line-length = 120
 indent-width = 4
-target-version = "py38"
+target-version = "py310"
 
 [tool.ruff.lint]
 select = [

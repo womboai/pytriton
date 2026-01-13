@@ -211,12 +211,12 @@ _FIRST_VALUE_MODEL_CONFIG = TritonModelConfig(model_name="foo", inputs=[], outpu
         (  # extract 1st item (scalar) from 1D array of strings (objects)
             {"a": np.array([1, 2, 3]), "b": np.array(["val1", "val1"], dtype=object)},
             ["b"],
-            {"a": np.array([1, 2, 3]), "b": np.object_("val1")},
+            {"a": np.array([1, 2, 3]), "b": np.asarray("val1", dtype=object)[()]},
         ),
         (  # extract 1st item (scalar) from 3D array of strings (objects) with shape (batch_size, 1, 1)
             {"a": np.array([1, 2, 3]), "b": np.array([[["val1"]], [["val1"]]], dtype=object)},
             ["b"],
-            {"a": np.array([1, 2, 3]), "b": np.object_("val1")},
+            {"a": np.array([1, 2, 3]), "b": np.asarray("val1", dtype=object)[()]},
         ),
         (  # do not raise error when key is missing in inputs
             {"a": np.array([1, 2, 3]), "b": np.array([1, 1, 1])},

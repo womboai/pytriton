@@ -51,7 +51,7 @@ def cast_output(data, required_dtype):
     elif not isinstance(data, np.ndarray):
         data = np.array(data)
 
-        data_is_str = required_dtype in (object, np.object_, bytes, np.bytes_)
+        data_is_str = required_dtype in (object, bytes, np.bytes_)
         if data_is_str:
             data = np.char.encode(data, "utf-8")
 
