@@ -159,7 +159,7 @@ def test_validate_output_data_throws_exception_when_value_is_not_supported_data_
 
 def test_validate_output_data_throws_exception_when_value_is_list_of_strings():
     name = "output1"
-    value = np.array(["abcd", "efgg"], dtype=np.object_)
+    value = np.array(["abcd", "efgg"], dtype=object)
 
     with pytest.raises(
         ValueError,
@@ -170,7 +170,7 @@ def test_validate_output_data_throws_exception_when_value_is_list_of_strings():
 
 def test_validate_output_data_throws_exception_when_value_is_list_of_ints_defined_as_object():
     name = "output1"
-    value = np.array([123, 456], dtype=np.object_)
+    value = np.array([123, 456], dtype=object)
 
     with pytest.raises(
         ValueError,
