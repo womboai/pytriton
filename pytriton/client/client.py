@@ -651,7 +651,7 @@ class ModelClient(BaseModelClient):
                     f"Numpy array for {input_name!r} input with dtype=object should contain encoded strings \
                     \\(e.g. into utf-8\\). Element type: {type(input_data.reshape(-1)[0])}"
                 )
-            if input_data.dtype.type == np.str_:
+            if input_data.dtype.kind == "U":
                 raise RuntimeError(
                     "Unicode inputs are not supported. "
                     f"Encode numpy array for {input_name!r} input (ex. with np.char.encode(array, 'utf-8'))."
